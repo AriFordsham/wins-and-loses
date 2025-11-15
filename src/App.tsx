@@ -37,10 +37,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
     supabase.auth.getUser().then(({ data: { user } }) => {
       setState(user ?? "signed_out");
       if (!user) {
-        supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: import.meta.env.BASE_URL },
-        });
+        signIn(import.meta.env.BASE_URL);
       }
     });
   }, []);
@@ -50,22 +47,20 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       return <h1>Wins and Loses</h1>;
     case "signed_out":
       return (
-        <button
-          onClick={() =>
-            supabase.auth.signInWithOAuth({
-              provider: "google",
-              options: {
-                redirectTo: import.meta.env.BASE_URL,
-              },
-            })
-          }
-        >
+        <button onClick={() => signIn(import.meta.env.BASE_URL)}>
           Sign in
         </button>
       );
     default:
       return <>{children}</>;
   }
+}
+
+function signIn(redir: string): void {
+  supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: redir },
+  });
 }
 
 export default App;
