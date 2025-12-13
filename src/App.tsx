@@ -3,7 +3,7 @@ import { createClient, SupabaseClient, type User } from "@supabase/supabase-js";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import "./App.css";
-import Signup from "./Signup";
+import Checkin from "./Checkin";
 import React from "react";
 
 const supabase: SupabaseClient = createClient(
@@ -19,7 +19,7 @@ function App() {
           index
           element={
             <ProtectedRoute>
-              <Signup supabase={supabase} />
+              <Checkin supabase={supabase} />
             </ProtectedRoute>
           }
         />
